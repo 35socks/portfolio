@@ -1,0 +1,115 @@
+/* ==========================================================================
+   35SOCKS — animations.css
+   Reveal states, keyframes and the reduced-motion contract.
+   Everything here is gated behind .js so no-JS visitors see a static page.
+   ========================================================================== */
+
+/* ---------- Generic block reveal ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 46px, 0) skewY(2deg);
+  transition: opacity .9s var(--ease-out), transform 1.1s var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Split text: words ---------- */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+.split .w > i { display: inline-block; font-style: inherit; }
+.js .split .w > i {
+  transform: translate3d(0, 108%, 0) rotate(7deg);
+  transform-origin: 0 100%;
+  transition: transform 1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 38ms + var(--d, 0s));
+}
+.js .split.is-in .w > i { transform: none; }
+
+/* ---------- Split text: chars (contact headline) ---------- */
+.split .c { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .04em; }
+.split .c > i { display: inline-block; font-style: inherit; }
+.js .split .c > i {
+  transform: translate3d(0, 112%, 0) rotate(-14deg) scaleY(1.4);
+  transform-origin: 0 100%;
+  transition: transform 1.05s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 28ms);
+}
+.js .split.is-in .c > i { transform: none; }
+.split .sp { display: inline-block; width: .22em; }
+
+/* ---------- Section head rule draws in ---------- */
+.js .sec-head__rule { transform: scaleX(0); transition: transform 1.2s var(--ease-io) .15s; }
+.js .sec-head.is-in .sec-head__rule { transform: scaleX(1); }
+.js .sec-head__num, .js .sec-head__title { opacity: 0; transition: opacity .6s .1s; }
+.js .sec-head.is-in .sec-head__num, .js .sec-head.is-in .sec-head__title { opacity: 1; }
+
+/* ---------- Hero chrome appears after loader ---------- */
+.js .hero__meta, .js .hero__hint, .js .hero__scroll {
+  opacity: 0; transition: opacity 1s var(--ease-out) .9s;
+}
+.js .is-ready .hero__meta, .js .is-ready .hero__hint, .js .is-ready .hero__scroll { opacity: 1; }
+.js .is-ready .hero__hint { opacity: .6; }
+.js .glyph { visibility: hidden; }
+.js .is-ready .glyph { visibility: visible; }
+
+/* ---------- Tracklist rows: stagger via --d set in JS ---------- */
+.tracklist .track.reveal { transform: translate3d(-40px, 0, 0); }
+.tracklist .track.reveal.is-in { transform: none; }
+
+/* ---------- Menu open / close ---------- */
+.menu { clip-path: inset(0 0 100% 0); transition: clip-path .75s var(--ease-io); }
+.menu.is-open { clip-path: inset(0 0 0 0); }
+.menu__list li { opacity: 0; transform: translate3d(0, 60px, 0); transition: opacity .5s, transform .8s var(--ease-out); }
+.menu.is-open .menu__list li { opacity: 1; transform: none; }
+.menu.is-open .menu__list li:nth-child(1) { transition-delay: .25s; }
+.menu.is-open .menu__list li:nth-child(2) { transition-delay: .31s; }
+.menu.is-open .menu__list li:nth-child(3) { transition-delay: .37s; }
+.menu.is-open .menu__list li:nth-child(4) { transition-delay: .43s; }
+
+/* ---------- Keyframes ---------- */
+@keyframes caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+@keyframes wobble { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(-6deg) scale(1.04); } }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+@keyframes eq {
+  0%, 100% { height: 3px; }
+  20% { height: 12px; } 45% { height: 6px; } 70% { height: 14px; }
+}
+@keyframes flicker { 0%, 100% { opacity: 1; } 92% { opacity: 1; } 93% { opacity: .35; } 95% { opacity: 1; } 97% { opacity: .5; } }
+@keyframes ledpulse { 0%, 100% { box-shadow: 0 0 6px var(--signal); } 50% { box-shadow: 0 0 14px var(--signal); } }
+
+.lc__caret { animation: caret 1.05s steps(1) infinite; }
+.hero__scroll svg { animation: bob 2.2s var(--ease-io) infinite; }
+.cs__sticker { animation: wobble 5s var(--ease-io) infinite; }
+.loader__dots::after { animation: dots 1.2s steps(1) infinite; }
+.sound-toggle[aria-pressed="true"] .sound-toggle__bars i { animation: eq .9s ease-in-out infinite; }
+.sound-toggle[aria-pressed="true"] .sound-toggle__bars i:nth-child(2) { animation-delay: -.3s; }
+.sound-toggle[aria-pressed="true"] .sound-toggle__bars i:nth-child(3) { animation-delay: -.6s; }
+.sound-toggle[aria-pressed="true"] .sound-toggle__bars i:nth-child(4) { animation-delay: -.15s; }
+.gee__title { animation: flicker 6s linear infinite; }
+.rail a.is-active .rail__led { animation: ledpulse 1.6s ease-in-out infinite; }
+
+/* ==========================================================================
+   REDUCED MOTION
+   Applies to the OS setting and to the .reduced-motion flag set in <head>.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+.reduced-motion .reveal,
+.reduced-motion .split .w > i,
+.reduced-motion .split .c > i,
+.reduced-motion .sec-head__rule,
+.reduced-motion .tracklist .track.reveal { opacity: 1 !important; transform: none !important; }
+.reduced-motion .sec-head__num, .reduced-motion .sec-head__title,
+.reduced-motion .hero__meta, .reduced-motion .hero__hint, .reduced-motion .hero__scroll { opacity: 1 !important; }
+.reduced-motion .glyph { visibility: visible !important; }
+.reduced-motion .loader { display: none !important; }
+.reduced-motion .cs__sticker, .reduced-motion .gee__title, .reduced-motion .lc__caret,
+.reduced-motion .hero__scroll svg, .reduced-motion .rail__led { animation: none !important; }
+.reduced-motion .hero__hint { display: none; }
