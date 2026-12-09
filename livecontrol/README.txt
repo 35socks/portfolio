@@ -2,8 +2,10 @@ LiveControl website. Plain HTML, CSS and JS with no build step; upload this fold
 
 Files
   index.html   page content (one section per feature)
-  style.css    styling (the app's Stage colours, system fonts)
-  site.js      view chips and caption, copy buttons, gallery lightbox, loading veil
+  style.css    styling: the 35socks look (paper, ink, anton / dm sans / anonymous pro)
+               with the app's Stage green; the rig, notation and gallery sit on ink
+  site.js      fitted name, reveal on scroll, cookie settings button, view chips and
+               caption, copy buttons, gallery lightbox, loading veil
   scene.js     the three.js hero: a side-of-stage playback rig whose screens show real
                captures of LiveControl and Ableton Live. Drag to orbit (within limits);
                the chips or a click on a screen fly the camera to a view.
@@ -13,7 +15,11 @@ Files
                Loaded through the import map in index.html; nothing comes from a CDN.
   media/       rig-*.jpg / *.jpg   screen textures (real captures, 4X4 playing)
                render-*.jpg        stills rendered from the scene: no-WebGL fallback + share image
-  assets/      icon and favicon (assets/fonts is no longer used)
+  assets/      icon, favicon and fonts (anton, dm sans, anonymous pro: OFL files included)
+
+Cookies
+  The same cookie-script.com banner as 35socks.cv loads in <head>. The footer links to
+  ../privacy.html and shows a "cookies" button once the banner script is ready.
 
 Rendering stills
   Open index.html?shot=<name>&center=1 (add &state=0..3 for the rig monitor:

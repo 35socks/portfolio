@@ -1,4 +1,5 @@
-// LiveControl site: a side-of-stage playback rig in three.js. Every screen shows a real
+  // The hero text no longer sits over the rig, so the picture stays centred (0.17 shifted it right)
+  const viewShift = () => 0;// LiveControl site: a side-of-stage playback rig in three.js. Every screen shows a real
 // capture of LiveControl (and Ableton Live) from a real set. Scrolling moves the camera
 // from device to device; ?shot=<name> renders a single still (used for the README renders).
 import * as THREE from 'three';
@@ -286,8 +287,8 @@ function main() {
     return { pos, target };
   }
 
-  // On wide screens the hero text sits on the left, so the picture is shifted right
-  const viewShift = () => (SHOT || camera.aspect < 1.25 ? 0 : 0.17);
+  // The hero text no longer sits over the rig, so the picture stays centred (was 0.17 on wide screens)
+  const viewShift = () => 0;
 
   // ── Resize ───────────────────────────────────────────────────────────────
   function resize() {
