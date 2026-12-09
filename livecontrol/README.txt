@@ -2,8 +2,8 @@ LiveControl website. Plain HTML, CSS and JS with no build step; upload this fold
 
 Files
   index.html   page content (one section per feature)
-  style.css    styling: the 35socks look (paper, ink, anton / dm sans / anonymous pro)
-               with the app's Stage green; the rig, notation and gallery sit on ink
+  style.css    styling: the 35socks look (paper, ink, one orange accent; anton / dm sans /
+               anonymous pro). The rig sits in a framed window under the name.
   site.js      fitted name, reveal on scroll, cookie settings button, view chips and
                caption, copy buttons, gallery lightbox, loading veil
   scene.js     the three.js hero: a side-of-stage playback rig whose screens show real

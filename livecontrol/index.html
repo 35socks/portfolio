@@ -71,30 +71,30 @@
       <h1 class="giant" id="hero-title" aria-label="livecontrol"><span>l</span><span>i</span><span>v</span><span>e</span><span>c</span><span>o</span><span>n</span><span>t</span><span>r</span><span>o</span><span>l</span></h1>
     </section>
 
-    <section class="rig" aria-label="explore the playback rig">
+    <section class="rig" id="rig" aria-labelledby="rig-h">
+      <h2 class="label" id="rig-h">the rig</h2>
       <div class="stage">
         <canvas id="stage" role="img" aria-label="an interactive 3d playback rig at the side of a stage. its screens show real captures of livecontrol and ableton live."></canvas>
         <img class="hero-fallback" src="media/render-hero.jpg" alt="a playback rig at the side of a stage: a road rack with two show computers, interfaces and in-ear transmitters, and a monitor showing livecontrol next to ableton live.">
         <div class="veil" id="veil" aria-hidden="true"><span>setting up the rig</span></div>
-        <p class="rig__live" aria-hidden="true"><i></i>on air</p>
+      </div>
+      <p class="hint"><span class="hint-mouse">drag to look around. click a screen to go to it.</span><span class="hint-touch">swipe sideways to look around. tap a screen to go to it.</span></p>
+      <div class="rig__below">
         <aside class="viewcard" id="viewcard" aria-live="polite">
           <b id="viewcard-title">playback rig</b>
           <span id="viewcard-text">side of stage: the rack that plays the show, with livecontrol on the monitor next to live.</span>
           <a id="viewcard-link" href="#features">see the features ↓</a>
         </aside>
-        <div class="explore">
-          <p class="hint"><span class="hint-mouse">drag to look around. click a screen to go to it.</span><span class="hint-touch">swipe sideways to look around. tap a screen to go to it.</span></p>
-          <div class="chips" role="group" aria-label="go to">
-            <button type="button" data-view="rig" aria-pressed="true">playback rig</button>
-            <button type="button" data-view="rack">the rack</button>
-            <button type="button" data-view="monitor">setlist</button>
-            <button type="button" data-view="mixer">phone mixer</button>
-            <button type="button" data-view="comms">comms</button>
-            <button type="button" data-view="performance">singer's ipad</button>
-            <button type="button" data-view="canvas">drum tablet</button>
-            <button type="button" data-view="lyrics">lyric screen</button>
-            <button type="button" data-view="wide">whole stage</button>
-          </div>
+        <div class="chips" role="group" aria-label="go to">
+          <button type="button" data-view="rig" aria-pressed="true">playback rig</button>
+          <button type="button" data-view="rack">the rack</button>
+          <button type="button" data-view="monitor">setlist</button>
+          <button type="button" data-view="mixer">phone mixer</button>
+          <button type="button" data-view="comms">comms</button>
+          <button type="button" data-view="performance">singer's ipad</button>
+          <button type="button" data-view="canvas">drum tablet</button>
+          <button type="button" data-view="lyrics">lyric screen</button>
+          <button type="button" data-view="wide">whole stage</button>
         </div>
       </div>
     </section>
@@ -105,11 +105,11 @@
       <p class="statement reveal">the show runs on your locators.</p>
       <div class="about__body">
         <p class="lede reveal">livecontrol turns your live set into a setlist that every phone, tablet and screen on your wi-fi can follow, and control. setlist, performance view, in-ear mixes, lyrics and crew comms, all from the locators you already have.</p>
-        <div class="actions reveal">
-          <a class="btn" href="https://github.com/35socks/LiveControl">get it on github <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="#get">how to install ↓</a>
+        <div class="links reveal">
+          <a class="textlink" href="https://github.com/35socks/LiveControl">get it on github <span aria-hidden="true">↗</span></a>
+          <a class="textlink" href="#get">how to install ↓</a>
         </div>
-        <p class="note reveal">every screen in the rig above is a real capture from a real set.</p>
+        <p class="note reveal">every screen in the rig is a real capture from a real set.</p>
       </div>
     </section>
 
@@ -230,7 +230,7 @@
     <section class="more" id="more" aria-labelledby="more-h">
       <h2 class="label" id="more-h">built for the show</h2>
       <p class="statement reveal">the details playback needs.</p>
-      <ul class="tiles">
+      <ul class="rows">
         <li class="reveal"><h3>works offline</h3><p>everything runs on your computer and your network. no accounts, no cloud, no internet needed at the venue.</p></li>
         <li class="reveal"><h3>open it with a qr code</h3><p>settings (and the mac app's menu bar) show a qr code. scan it and the phone opens livecontrol.</p></li>
         <li class="reveal"><h3>front of house is safe</h3><p>the mixer can only move <code>+RETURN</code> sends, and writes are checked so a stray web page can't control the show.</p></li>
@@ -269,7 +269,7 @@
     <section class="gallery-sec" id="gallery" aria-labelledby="gallery-h">
       <h2 class="label" id="gallery-h">gallery</h2>
       <p class="statement reveal">around the rig.</p>
-      <p class="intro reveal">renders of the 3d rig at the top of the page. the screens are real captures of livecontrol and live.</p>
+      <p class="intro reveal">renders of the 3d rig above. the screens are real captures of livecontrol and live.</p>
       <div class="gallery">
         <button type="button" class="g-item g-wide" data-full="media/render-hero.jpg"><img src="media/render-hero.jpg" alt="the playback rig at the side of the stage, with the rack, monitor, laptop and phone." loading="lazy"></button>
         <button type="button" class="g-item" data-full="media/render-rack.jpg"><img src="media/render-rack.jpg" alt="the rack: a/b show computers, switcher, interfaces, midi, network, in-ear transmitters and splits." loading="lazy"></button>
@@ -301,9 +301,9 @@ cd LiveControl &amp;&amp; npm install</code></pre><button class="copy" type="but
 npm run build:app  # macOS menu-bar app</code></pre><button class="copy" type="button" data-copy>copy</button>
               <small>scan the qr code it shows to open livecontrol on a phone.</small></li>
           </ol>
-          <div class="actions reveal">
-            <a class="btn" href="https://github.com/35socks/LiveControl">view on github <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost" href="https://github.com/35socks/LiveControl#setup">full setup guide <span aria-hidden="true">↗</span></a>
+          <div class="links reveal">
+            <a class="textlink" href="https://github.com/35socks/LiveControl">view on github <span aria-hidden="true">↗</span></a>
+            <a class="textlink" href="https://github.com/35socks/LiveControl#setup">full setup guide <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="faq reveal">

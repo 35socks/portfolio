@@ -280,7 +280,7 @@ function main() {
     const d = Math.max(h / (fill * 2 * t), w / (fill * 2 * t * aspect)) * 1.02;
     const pos = c.clone().addScaledVector(n, d).addScaledVector(up, h * 0.12);
     const target = c.clone();
-    if (portrait) { // the caption card covers the top of the picture on phones
+    if (false && portrait) { // the caption card used to cover the top of the picture on phones; it now sits below the rig
       const lift = new THREE.Vector3(0, 2 * t * d * 0.1, 0);
       pos.add(lift); target.add(lift);
     }
