@@ -1,0 +1,4 @@
+DM Sans (Colophon Foundry / Google) and Space Mono (Colophon Foundry / Google)
+are licensed under the SIL Open Font License, Version 1.1.
+https://openfontlicense.org — https://fonts.google.com/specimen/DM+Sans — https://fonts.google.com/specimen/Space+Mono
+These are the same typefaces the LiveControl app uses.

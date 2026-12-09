@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiveControl – the show controller for Ableton Live</title>
+  <meta name="description" content="LiveControl is a free, open-source show controller for Ableton Live. Your locators become a setlist that every phone, tablet and screen on your Wi-Fi can follow: performance view, in-ear mixes, lyrics, custom screens and crew comms.">
+  <meta name="theme-color" content="#050407">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LiveControl – the show controller for Ableton Live">
+  <meta property="og:description" content="Free and open source. Setlist, performance view, in-ear mixes, lyrics and crew comms from any device on your Wi-Fi. Works with Live 12 and 13.">
+  <meta property="og:image" content="media/render-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="media/rig-2-playing.jpg" as="image" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LiveControl",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "macOS, Windows, Linux (Node.js)",
+    "softwareVersion": "4.0.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "codeRepository": "https://github.com/35socks/LiveControl",
+    "description": "A free, open-source show controller for Ableton Live that runs on your local network."
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true">LC</span>LiveControl</a>
+  <nav class="bar-links" aria-label="Page">
+    <a href="#features">Features</a>
+    <a href="#notation">Notation</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#get">Get it</a>
+  </nav>
+  <a class="btn btn-sm" href="https://github.com/35socks/LiveControl">GitHub</a>
+</header>
+
+<main id="main">
+
+  <!-- Hero: an explorable playback rig -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="stage">
+      <canvas id="stage" role="img" aria-label="An interactive 3D playback rig at the side of a stage. Its screens show real captures of LiveControl and Ableton Live."></canvas>
+      <img class="hero-fallback" src="media/render-hero.jpg" alt="A playback rig at the side of a stage: a road rack with two show computers, interfaces and in-ear transmitters, and a monitor showing LiveControl next to Ableton Live.">
+      <div class="veil" id="veil" aria-hidden="true"><span>Setting up the rig…</span></div>
+      <div class="explore">
+        <p class="hint"><span class="hint-mouse">Drag to look around. Click a screen to go to it.</span><span class="hint-touch">Swipe sideways to look around. Tap a screen to go to it.</span></p>
+        <div class="chips" role="group" aria-label="Go to">
+          <button type="button" data-view="rig" aria-pressed="true">Playback rig</button>
+          <button type="button" data-view="rack">The rack</button>
+          <button type="button" data-view="monitor">Setlist</button>
+          <button type="button" data-view="mixer">Phone mixer</button>
+          <button type="button" data-view="comms">Comms</button>
+          <button type="button" data-view="performance">Singer's iPad</button>
+          <button type="button" data-view="canvas">Drum tablet</button>
+          <button type="button" data-view="lyrics">Lyric screen</button>
+          <button type="button" data-view="wide">Whole stage</button>
+        </div>
+      </div>
+      <aside class="viewcard" id="viewcard" aria-live="polite">
+        <b id="viewcard-title">Playback rig</b>
+        <span id="viewcard-text">Side of stage: the rack that plays the show, with LiveControl on the monitor next to Live.</span>
+        <a id="viewcard-link" href="#features">See the features ↓</a>
+      </aside>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">Free &amp; open source · Ableton Live 12 &amp; 13</p>
+      <h1 id="hero-title">The show runs on your locators.</h1>
+      <p class="lede">LiveControl turns your Live set into a setlist that every phone, tablet and screen on your Wi-Fi can follow, and control. Setlist, performance view, in-ear mixes, lyrics and crew comms, all from the locators you already have.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/35socks/LiveControl">Get it on GitHub</a>
+        <a class="btn btn-ghost" href="#get">How to install</a>
+      </div>
+      <p class="note">Every screen in the rig is a real capture from a real set.</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="eyebrow">Features</p>
+      <h2 id="features-title">One set, every screen on stage.</h2>
+      <p class="intro">LiveControl runs on the computer that plays your set and serves a web app to your network. Nothing to install on phones or tablets: scan the QR code and it opens in the browser.</p>
+    </div>
+
+    <article class="feature" id="setlist" aria-labelledby="f-setlist">
+      <div class="feature-text">
+        <p class="eyebrow">Setlist</p>
+        <h3 id="f-setlist">Your locators are the setlist.</h3>
+        <p>Name locators the way playback rigs already do and LiveControl builds the setlist, with every song's sections, lengths and notes. Anyone can tap a song or section to go there.</p>
+        <ul class="ticks">
+          <li>Five jump modes: quantized, end of section, end of song, dynamic or manual. Jumps land on the boundary.</li>
+          <li>Reorder or skip songs without touching the arrangement.</li>
+          <li>Loop a section with Live's own loop brace, Stop After Song, pauses, and song lengths at each song's own tempo.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="media/shot-setlist.jpg" alt="LiveControl's setlist with 4X4 playing: songs with their sections, lengths and a progress bar." loading="lazy" width="1800" height="1125">
+        <img class="inset" src="media/shot-ableton-arrangement.jpg" alt="The same set in Ableton Live's arrangement view, with locators for songs and sections." loading="lazy" width="1800" height="1331">
+        <figcaption>The setlist, built from the locators in the Live set (inset).</figcaption>
+      </figure>
+    </article>
+
+    <article class="feature flip" id="performance" aria-labelledby="f-performance">
+      <div class="feature-text">
+        <p class="eyebrow">Performance view</p>
+        <h3 id="f-performance">Readable from across the stage.</h3>
+        <p>Clamp an iPad to the vocal mic and the singer sees the song, the BPM, time left, the section they're in and the one coming up, the current lyric line, and what's next in the set.</p>
+        <ul class="ticks">
+          <li>Note markers like <code>!! TUNE DOWN !!</code> appear as banners, announced up to 16 bars ahead.</li>
+          <li>Five themes, from the green Stage look to Mono for daylight.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="media/shot-performance.jpg" alt="The performance view: 4X4 at 92 BPM in Verse 1, the current lyric, a progress bar and the next song." loading="lazy" width="1800" height="1125">
+      </figure>
+    </article>
+
+    <article class="feature" id="mixer" aria-labelledby="f-mixer">
+      <div class="feature-text">
+        <p class="eyebrow">Monitor mixer</p>
+        <h3 id="f-mixer">In-ear mixes from their own phones.</h3>
+        <p>Everyone sets their own mix. Only the sends into return tracks named <code>+RETURN</code> can move, and the server refuses anything else, so front of house is never touched.</p>
+        <ul class="ticks">
+          <li>All guide tracks on one Guide fader, with live level meters and Live's own dB readouts.</li>
+          <li>Faders move relative to your finger, so a stray tap never jumps a level. Lock per device.</li>
+          <li>Name a device <code>+CONTROL</code> and its knobs and switches show up as performer controls.</li>
+        </ul>
+      </div>
+      <figure class="shot shot-phones">
+        <img class="phone" src="media/shot-mixer-phone.jpg" alt="The in-ear mixer on a phone: faders for song, clicks, guide, vocal mic and talkback with level meters." loading="lazy" width="647" height="1400">
+        <img class="phone" src="media/shot-setlist-phone.jpg" alt="The setlist on a phone." loading="lazy" width="647" height="1400">
+      </figure>
+    </article>
+
+    <article class="feature flip" id="canvas" aria-labelledby="f-canvas">
+      <div class="feature-text">
+        <p class="eyebrow">Canvas</p>
+        <h3 id="f-canvas">Build the screen each player needs.</h3>
+        <p>Drag together a screen from nearly 30 widget types: song and section, time remaining, progress, a visual metronome, lyrics, the setlist, a mixer, plugin controls and comms. Drag to move, pull a corner to resize.</p>
+        <ul class="ticks">
+          <li>Display-only and full-screen kiosk modes for crew screens.</li>
+          <li>Saved on the show computer and synced live to every device.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="media/shot-canvas.jpg" alt="A custom canvas with the setlist, a clock, the current section, time remaining, lyrics and mixer faders." loading="lazy" width="1800" height="1125">
+      </figure>
+    </article>
+
+    <article class="feature" id="lyrics" aria-labelledby="f-lyrics">
+      <div class="feature-text">
+        <p class="eyebrow">Lyrics</p>
+        <h3 id="f-lyrics">Lyrics that follow the playhead.</h3>
+        <p>Lyric lines are clips on a <code>+LYRICS</code> track, timed in beats, so they never drift when the tempo changes. Put them on a downstage screen, a tablet or the performance view.</p>
+        <ul class="ticks">
+          <li>The lyrics tagger writes the clips for you: paste the words, play the song, hold Space for each line.</li>
+          <li>Per-track delay, sizes and layout options; tap a line to jump there.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="media/shot-lyrics.jpg" alt="The lyrics page with the current line of 4X4 highlighted." loading="lazy" width="1800" height="1125">
+      </figure>
+    </article>
+
+    <article class="feature flip" id="comms" aria-labelledby="f-comms">
+      <div class="feature-text">
+        <p class="eyebrow">Comms</p>
+        <h3 id="f-comms">Talk to the crew without a talkback mic.</h3>
+        <p>Quick messages on every page: Show stop (press and hold), more or less of a track in My Mix, Monitors, Drums, Guitar, Signal, Security, or free text. They pop up on the screens they're meant for.</p>
+        <ul class="ticks">
+          <li>Got it acknowledgements, so the sender knows it landed.</li>
+          <li>Urgent messages turn red, vibrate phones and stay until someone answers.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="media/shot-comms.jpg" alt="The Comms panel open beside the setlist, with Show stop and quick message buttons." loading="lazy" width="1800" height="1125">
+      </figure>
+    </article>
+  </section>
+
+  <!-- Everything else -->
+  <section class="section alt" id="more" aria-labelledby="more-title">
+    <div class="wrap">
+      <p class="eyebrow">Built for the show</p>
+      <h2 id="more-title">The details playback needs.</h2>
+      <div class="grid">
+        <div class="tile"><h3>Works offline</h3><p>Everything runs on your computer and your network. No accounts, no cloud, no internet needed at the venue.</p></div>
+        <div class="tile"><h3>Open it with a QR code</h3><p>Settings (and the Mac app's menu bar) show a QR code. Scan it and the phone opens LiveControl.</p></div>
+        <div class="tile"><h3>Front of house is safe</h3><p>The mixer can only move <code>+RETURN</code> sends, and writes are checked so a stray web page can't control the show.</p></div>
+        <div class="tile"><h3>Cue while stopped</h3><p>Pick a song while Live is stopped and Play starts exactly there.</p></div>
+        <div class="tile"><h3>Guide tracks</h3><p><code>+GUIDE</code> plays normally, <code>+LOOPGUIDE</code> takes over while looping, <code>+JUMPGUIDE</code> plays while a jump is pending.</p></div>
+        <div class="tile"><h3>Mac menu-bar app</h3><p>Build it once and LiveControl lives in the menu bar with its own window and a QR popover. The server runs anywhere Node does.</p></div>
+        <div class="tile"><h3>Live 12 and Live 13</h3><p>The same app for both versions. It talks to Live through an open-source Remote Script.</p></div>
+        <div class="tile"><h3>Five themes</h3><p>Stage, Midnight, Crimson, Tape and Mono: made for phones on a dark stage and tablets in daylight.</p></div>
+        <div class="tile"><h3>Free and open source</h3><p>MIT licence. Read the code, change it, and run it on as many shows as you like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notation -->
+  <section class="section" id="notation" aria-labelledby="notation-title">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">Setlist notation</p>
+        <h2 id="notation-title">Name a locator, get a feature.</h2>
+        <p>LiveControl reads the locator names already in your arrangement. A plain name starts a song, <code>&gt;</code> marks a section, and a few tags add behaviour.</p>
+        <a class="btn btn-ghost" href="https://github.com/35socks/LiveControl#setlist-notation">Full notation reference</a>
+      </div>
+      <dl class="notation">
+        <dt><code>4X4</code></dt><dd>A song</dd>
+        <dt><code>&gt; Verse 1</code></dt><dd>A section inside the song</dd>
+        <dt><code>&gt; Chorus +LOOP</code></dt><dd>Loops until you switch the loop off</dd>
+        <dt><code>&gt; Vamp +LOOP:4</code></dt><dd>Plays four times, then plays on</dd>
+        <dt><code>!! TUNE DOWN !!</code></dt><dd>A note banner, announced 16 bars ahead</dd>
+        <dt><code>&gt; Break +PAUSE</code></dt><dd>Pauses there and stays cued</dd>
+        <dt><code>[NEXTMARKER]</code></dt><dd>Where the song really starts, skipping the lead-in</dd>
+        <dt><code>[STOP]</code></dt><dd>End of the song: playback stops here</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section alt" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <p class="eyebrow">Gallery</p>
+      <h2 id="gallery-title">Around the rig.</h2>
+      <p class="intro">Renders of the 3D rig at the top of the page. The screens are real captures of LiveControl and Live.</p>
+      <div class="gallery">
+        <button type="button" class="g-item g-wide" data-full="media/render-hero.jpg"><img src="media/render-hero.jpg" alt="The playback rig at the side of the stage, with the rack, monitor, laptop and phone." loading="lazy"></button>
+        <button type="button" class="g-item" data-full="media/render-rack.jpg"><img src="media/render-rack.jpg" alt="The rack: A/B show computers, switcher, interfaces, MIDI, network, in-ear transmitters and splits." loading="lazy"></button>
+        <button type="button" class="g-item" data-full="media/render-monitor.jpg"><img src="media/render-monitor.jpg" alt="The rig monitor with LiveControl's setlist beside Ableton Live." loading="lazy"></button>
+        <button type="button" class="g-item" data-full="media/render-performance.jpg"><img src="media/render-performance.jpg" alt="An iPad on the vocal mic showing the performance view." loading="lazy"></button>
+        <button type="button" class="g-item" data-full="media/render-mixer.jpg"><img src="media/render-mixer.jpg" alt="A phone on the rig running the in-ear mixer." loading="lazy"></button>
+        <button type="button" class="g-item g-wide" data-full="media/render-wide.jpg"><img src="media/render-wide.jpg" alt="The whole stage from the crowd, with lights and haze." loading="lazy"></button>
+        <button type="button" class="g-item" data-full="media/render-canvas.jpg"><img src="media/render-canvas.jpg" alt="A tablet on the drum riser showing a custom canvas." loading="lazy"></button>
+        <button type="button" class="g-item" data-full="media/render-lyrics.jpg"><img src="media/render-lyrics.jpg" alt="A downstage lyric screen." loading="lazy"></button>
+        <button type="button" class="g-item" data-full="media/render-comms.jpg"><img src="media/render-comms.jpg" alt="The laptop on the rig with Comms open." loading="lazy"></button>
+        <button type="button" class="g-item" data-full="media/render-shoulder.jpg"><img src="media/render-shoulder.jpg" alt="Over the playback engineer's shoulder: the monitor, laptop and phone on the rig." loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get it -->
+  <section class="section" id="get" aria-labelledby="get-title">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">Get it</p>
+        <h2 id="get-title">Build it, run it, play the show.</h2>
+        <p>LiveControl is free and the code is on GitHub. You need Node.js 20 or later on the computer that plays your set, and for the Mac app, Xcode's command line tools.</p>
+        <ol class="steps">
+          <li><span>Get the code</span><pre><code>git clone https://github.com/35socks/LiveControl
+cd LiveControl &amp;&amp; npm install</code></pre><button class="copy" type="button" data-copy>Copy</button></li>
+          <li><span>Add the Remote Script to Live</span><pre><code>cp -r node_modules/ableton-js/midi-script \
+  ~/Music/Ableton/User\ Library/Remote\ Scripts/AbletonJS</code></pre><button class="copy" type="button" data-copy>Copy</button>
+            <small>Then pick <b>AbletonJS</b> as a Control Surface in Live's Settings → Link, Tempo &amp; MIDI.</small></li>
+          <li><span>Run it, or build the Mac app</span><pre><code>npm start          # any platform, http://localhost:3000
+npm run build:app  # macOS menu-bar app</code></pre><button class="copy" type="button" data-copy>Copy</button>
+            <small>Scan the QR code it shows to open LiveControl on a phone.</small></li>
+        </ol>
+        <div class="actions">
+          <a class="btn" href="https://github.com/35socks/LiveControl">View on GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/35socks/LiveControl#setup">Full setup guide</a>
+        </div>
+      </div>
+      <div class="faq">
+        <h3>Questions</h3>
+        <details><summary>Does it need the internet?</summary><p>No. Everything runs on your own computer and local network, so it works in venues with no signal.</p></details>
+        <details><summary>Which Live versions?</summary><p>Ableton Live 12 and Live 13. It's the same app for both.</p></details>
+        <details><summary>Mac only?</summary><p>The server runs anywhere Node.js 20+ does, including Windows. The menu-bar app is macOS only.</p></details>
+        <details><summary>Is there a download?</summary><p>You build it from the source on GitHub: one command for the server, one more for the Mac app.</p></details>
+        <details><summary>Will it touch my front-of-house mix?</summary><p>No. The mixer only moves sends into return tracks named <code>+RETURN</code>, and the server refuses everything else.</p></details>
+        <details><summary>What does it cost?</summary><p>Nothing. It's free and open source under the MIT licence.</p></details>
+        <details><summary>Can I work on it with AI coding agents?</summary><p>Yes. The repository has an <code>AGENTS.md</code> that explains the code and its safety rules to Claude Code, Codex, Cursor and others.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Render">
+  <form method="dialog"><button class="lb-close" aria-label="Close">×</button></form>
+  <img id="lightbox-img" alt="">
+</dialog>
+
+<footer class="foot">
+  <a href="../">kikimecha</a>
+  <a href="https://github.com/35socks/LiveControl">Source code</a>
+  <a href="https://github.com/35socks/LiveControl/blob/main/CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/35socks/LiveControl/blob/main/LICENSE">MIT licence</a>
+  <span>Ableton and Live are trademarks of Ableton AG. LiveControl is not affiliated with Ableton.</span>
+</footer>
+
+<script src="site.js" defer></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
