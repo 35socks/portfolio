@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="text/javascript" charset="UTF-8" src="https://cdn.cookie-script.com/s/f8962198eef659e29639463b2bbc244f.js"></script>
+  <title>livecontrol: the show controller for ableton live</title>
+  <meta name="description" content="livecontrol is a free, open-source show controller for ableton live. your locators become a setlist that every phone, tablet and screen on your wi-fi can follow: performance view, in-ear mixes, lyrics, custom screens and crew comms.">
+  <meta name="theme-color" content="#ebe5d8">
+  <link rel="canonical" href="https://35socks.cv/livecontrol/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="35socks">
+  <meta property="og:title" content="livecontrol">
+  <meta property="og:description" content="the show controller for ableton live. free and open source.">
+  <meta property="og:url" content="https://35socks.cv/livecontrol/">
+  <meta property="og:image" content="https://35socks.cv/assets/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="livecontrol">
+  <meta name="twitter:description" content="the show controller for ableton live. free and open source.">
+  <meta name="twitter:image" content="https://35socks.cv/assets/images/og-image.png">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/anton.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LiveControl",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "macOS, Windows, Linux (Node.js)",
+    "softwareVersion": "4.0.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "codeRepository": "https://github.com/35socks/LiveControl",
+    "author": { "@type": "Person", "name": "35socks", "url": "https://35socks.cv/" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+  <div class="songpos" aria-hidden="true"><i></i></div>
+
+  <header class="top">
+    <a class="mark" href="#top">livecontrol</a>
+    <nav aria-label="sections">
+      <a href="#tour">tour</a>
+      <a href="#notation">notation</a>
+      <a href="#get">get it</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ── hero ─────────────────────────────────────────────────────── -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__head">
+        <p class="tagline">the show controller for ableton live.</p>
+        <div class="transport" aria-hidden="true">
+          <span class="transport__led"></span>
+          <span>92 bpm</span>
+          <span class="transport__pos" data-pos>1.1</span>
+          <span class="transport__now" data-now>4X4 › intro</span>
+        </div>
+      </div>
+
+      <div class="arr" aria-hidden="true">
+        <div class="arr__track" data-arr></div>
+        <i class="arr__head" data-head></i>
+      </div>
+
+      <h1 class="giant" id="hero-title" aria-label="livecontrol"><span>l</span><span>i</span><span>v</span><span>e</span><span>c</span><span class="hollow">o</span><span>n</span><span>t</span><span>r</span><span>o</span><span>l</span></h1>
+    </section>
+
+    <!-- ── marquee ──────────────────────────────────────────────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <span>setlist</span><i>✱</i><span class="o">performance</span><i>✱</i><span>in-ear mixes</span><i>✱</i><span class="o">lyrics</span><i>✱</i><span>canvas</span><i>✱</i><span class="o">comms</span><i>✱</i>
+      </div>
+    </div>
+
+    <!-- ── about ────────────────────────────────────────────────────── -->
+    <section class="about" id="about" aria-labelledby="about-h">
+      <h2 class="label" id="about-h">01 · about</h2>
+      <p class="read" data-read>livecontrol turns your live set into a setlist that every phone, tablet and screen on your wi-fi can follow, and control. all from the locators you already have.</p>
+
+      <ul class="stats">
+        <li class="reveal"><b data-count="0">0</b><span>apps to install on phones. scan a qr code and it opens in the browser.</span></li>
+        <li class="reveal"><b data-count="30">30</b><span>widget types for building each player's own screen.</span></li>
+        <li class="reveal"><b data-count="5">5</b><span>jump modes, from quantized to manual. jumps land on the boundary.</span></li>
+        <li class="reveal"><b>£0</b><span>free and open source under the mit licence.</span></li>
+      </ul>
+    </section>
+
+    <!-- ── the tour: a pinned device that changes as you scroll ─────── -->
+    <section class="tour" id="tour" aria-labelledby="tour-h">
+      <h2 class="label" id="tour-h">02 · the tour</h2>
+
+      <div class="tour__grid">
+        <div class="tour__pin">
+          <div class="device" data-device data-scr="setlist" aria-hidden="true">
+            <div class="device__bar">
+              <b class="device__logo">LC</b>
+              <span class="device__set">4.1_GEE_12_MEMORIES</span>
+              <span class="device__tabs">
+                <i data-t="setlist">setlist</i><i data-t="performance">perform</i><i data-t="mixer">mixer</i><i data-t="canvas">canvas</i><i data-t="lyrics">lyrics</i><i data-t="comms">comms</i>
+              </span>
+              <em class="device__ok">connected</em>
+            </div>
+
+            <div class="screens">
+              <!-- setlist -->
+              <div class="scr scr--setlist">
+                <div class="sl-song is-now"><span class="n">4</span><b>4X4</b><span class="t">2:53</span></div>
+                <div class="sl-sec is-done">intro<span>0:21</span></div>
+                <div class="sl-sec is-now"><i class="sl-fill" data-sec-fill></i>verse 1<span>1:03</span></div>
+                <div class="sl-sec">chorus 1<span>0:21</span></div>
+                <div class="sl-sec">verse 2<span>0:42</span></div>
+                <div class="sl-sec sl-loop"><div>chorus 2 <em>+LOOP</em></div><span>0:21</span></div>
+                <div class="sl-song"><span class="n">5</span><b>ROUND WE GO</b><span class="t">3:40</span></div>
+                <div class="sl-song"><span class="n">6</span><b>MEMORIES</b><span class="t">4:12</span></div>
+                <div class="sl-song"><span class="n">7</span><b>LAST CALL</b><span class="t">3:05</span></div>
+                <div class="sl-queue">jump queued <b>ROUND WE GO</b> · end of section</div>
+                <div class="sl-transport"><span class="mono" data-clock-pos>255.3</span><span class="sl-btn">⏮</span><span class="sl-btn is-play">▶</span><span class="sl-btn">⟳</span><span class="sl-btn">⏭</span></div>
+              </div>
+
+              <!-- performance -->
+              <div class="scr scr--performance">
+                <p class="pf-banner">!! TUNE DOWN !!</p>
+                <p class="pf-song">4X4</p>
+                <p class="pf-chips"><span>92 BPM</span><span>4/4</span><span data-left>1:56</span><span class="g">Verse 1</span><span>→ Chorus 2</span></p>
+                <p class="pf-lyric" data-pf-lyric>lights down, count it in</p>
+                <div class="pf-bar"><i data-sec-fill></i></div>
+                <p class="pf-next"><small>next</small>ROUND WE GO</p>
+              </div>
+
+              <!-- mixer -->
+              <div class="scr scr--mixer">
+                <p class="mx-head">monitor mix <span>· drums</span> <em>locked to this phone</em></p>
+                <div class="mx">
+                  <div class="fd" style="--v:.78;--m:1"><div class="fd__rail"><i class="fd__meter"></i><i class="fd__knob"></i></div><b>song</b><span>-2.1</span></div>
+                  <div class="fd" style="--v:.9;--m:2"><div class="fd__rail"><i class="fd__meter"></i><i class="fd__knob"></i></div><b>click</b><span>+1.4</span></div>
+                  <div class="fd" style="--v:.55;--m:3"><div class="fd__rail"><i class="fd__meter"></i><i class="fd__knob"></i></div><b>guide</b><span>-8.0</span></div>
+                  <div class="fd fd--move" style="--v:.68;--m:4"><div class="fd__rail"><i class="fd__meter"></i><i class="fd__knob"></i></div><b>vox</b><span>-4.2</span></div>
+                  <div class="fd" style="--v:.4;--m:5"><div class="fd__rail"><i class="fd__meter"></i><i class="fd__knob"></i></div><b>talk</b><span>-12</span></div>
+                  <div class="fd" style="--v:.62;--m:6"><div class="fd__rail"><i class="fd__meter"></i><i class="fd__knob"></i></div><b>bass</b><span>-5.5</span></div>
+                </div>
+                <p class="mx-foot">only <b>+RETURN</b> sends move. front of house is never touched.</p>
+              </div>
+
+              <!-- canvas -->
+              <div class="scr scr--canvas">
+                <div class="w w--sec"><small>section</small><b>verse 1</b></div>
+                <div class="w w--clock"><small>clock</small><b class="mono" data-clock>21:04</b></div>
+                <div class="w w--left"><small>song left</small><b class="mono" data-left>1:56</b></div>
+                <div class="w w--metro"><small>metronome</small><span class="metro"><i></i><i></i><i></i><i></i></span></div>
+                <div class="w w--next"><small>up next</small><b>chorus 1</b></div>
+                <div class="w w--prog"><small>progress</small><span class="w-bar"><i data-sec-fill></i></span></div>
+              </div>
+
+              <!-- lyrics -->
+              <div class="scr scr--lyrics">
+                <ol class="ly" data-lyrics>
+                  <li>lights down, count it in</li>
+                  <li>four on the floor, we don't stop</li>
+                  <li>every screen knows where we are</li>
+                  <li>hold the loop until the drop</li>
+                  <li>one more time from the top</li>
+                  <li>hands up for the second verse</li>
+                  <li>lights down, count it in</li>
+                </ol>
+              </div>
+
+              <!-- comms -->
+              <div class="scr scr--comms">
+                <div class="cm">
+                  <span class="cm__stop">SHOW STOP<small>hold to send</small></span>
+                  <span style="--c:#2c4a8a">my mix</span><span style="--c:#7a3b1c">monitors</span>
+                  <span style="--c:#5a2f7a">drums</span><span style="--c:#1f5f5a">guitar</span>
+                  <span style="--c:#2a5f34">bass</span><span style="--c:#6e2850">mic</span>
+                  <span style="--c:#6b5a17">signal</span><span style="--c:#6e2a2a">security</span>
+                </div>
+                <div class="toasts" data-toasts></div>
+              </div>
+            </div>
+          </div>
+          <p class="device__cap" aria-hidden="true"><span data-cap-n>01</span> / 06 <span data-cap-t>setlist</span></p>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-step="setlist">
+            <p class="step__n">01 / setlist</p>
+            <h3 class="step__title">your locators are the setlist.</h3>
+            <p>name locators the way playback rigs already do and livecontrol builds the setlist, with every song's sections, lengths and notes. anyone can tap a song or section to go there.</p>
+            <ul class="ticks">
+              <li>five jump modes: quantized, end of section, end of song, dynamic or manual.</li>
+              <li>reorder or skip songs without touching the arrangement.</li>
+              <li>loop a section with live's own loop brace, stop after song, pauses.</li>
+            </ul>
+          </li>
+          <li class="step" data-step="performance">
+            <p class="step__n">02 / performance view</p>
+            <h3 class="step__title">readable from across the stage.</h3>
+            <p>clamp an ipad to the vocal mic and the singer sees the song, the bpm, time left, the section they're in and the next one, the current lyric line, and what's next in the set.</p>
+            <ul class="ticks">
+              <li>note markers like <code>!! TUNE DOWN !!</code> appear as banners, up to 16 bars ahead.</li>
+              <li>five themes, from the green stage look to mono for daylight.</li>
+            </ul>
+          </li>
+          <li class="step" data-step="mixer">
+            <p class="step__n">03 / monitor mixer</p>
+            <h3 class="step__title">in-ear mixes from their own phones.</h3>
+            <p>everyone sets their own mix. only the sends into return tracks named <code>+RETURN</code> can move, and the server refuses anything else.</p>
+            <ul class="ticks">
+              <li>faders move relative to your finger, so a stray tap never jumps a level.</li>
+              <li>name a device <code>+CONTROL</code> and its knobs show up as performer controls.</li>
+            </ul>
+          </li>
+          <li class="step" data-step="canvas">
+            <p class="step__n">04 / canvas</p>
+            <h3 class="step__title">build the screen each player needs.</h3>
+            <p>drag together a screen from nearly 30 widget types: section, time left, progress, a visual metronome, lyrics, the setlist, a mixer and comms.</p>
+            <ul class="ticks">
+              <li>display-only and full-screen kiosk modes for crew screens.</li>
+              <li>saved on the show computer and synced live to every device.</li>
+            </ul>
+          </li>
+          <li class="step" data-step="lyrics">
+            <p class="step__n">05 / lyrics</p>
+            <h3 class="step__title">lyrics that follow the playhead.</h3>
+            <p>lyric lines are clips on a <code>+LYRICS</code> track, timed in beats, so they never drift when the tempo changes.</p>
+            <ul class="ticks">
+              <li>the lyrics tagger writes the clips: paste the words, play the song, hold space for each line.</li>
+              <li>put them on a downstage screen, a tablet or the performance view.</li>
+            </ul>
+          </li>
+          <li class="step" data-step="comms">
+            <p class="step__n">06 / comms</p>
+            <h3 class="step__title">talk to the crew without a talkback mic.</h3>
+            <p>quick messages on every page: show stop, more or less of a track in my mix, monitors, signal, security, or free text. they pop up on the screens they're meant for.</p>
+            <ul class="ticks">
+              <li>got it acknowledgements, so the sender knows it landed.</li>
+              <li>urgent messages turn red, vibrate phones and stay until answered.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── notation playground ──────────────────────────────────────── -->
+    <section class="play" id="notation" aria-labelledby="notation-h">
+      <h2 class="label" id="notation-h">03 · notation</h2>
+      <p class="statement reveal">name a locator, get a feature.</p>
+
+      <div class="play__box reveal">
+        <label class="play__label" for="loc">type a locator name</label>
+        <div class="play__field">
+          <span class="play__prompt" aria-hidden="true">›_</span>
+          <input id="loc" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" value="&gt; Chorus +LOOP:4">
+        </div>
+        <div class="play__out" aria-live="polite">
+          <p class="play__kind" data-kind>section</p>
+          <p class="play__what" data-what>a section inside the song. plays four times, then plays on.</p>
+          <p class="play__tags" data-tags></p>
+        </div>
+        <div class="play__try">
+          <span>try</span>
+          <button type="button" data-try="4X4">4X4</button>
+          <button type="button" data-try="&gt; Verse 1">&gt; Verse 1</button>
+          <button type="button" data-try="&gt; Chorus +LOOP">&gt; Chorus +LOOP</button>
+          <button type="button" data-try="!! TUNE DOWN !!">!! TUNE DOWN !!</button>
+          <button type="button" data-try="&gt; Break +PAUSE">&gt; Break +PAUSE</button>
+          <button type="button" data-try="[NEXTMARKER]">[NEXTMARKER]</button>
+          <button type="button" data-try="[STOP]">[STOP]</button>
+        </div>
+      </div>
+      <a class="textlink reveal" href="https://github.com/35socks/LiveControl#setlist-notation">full notation reference <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <!-- ── details: 35socks skills rows ─────────────────────────────── -->
+    <section class="details" id="details" aria-labelledby="details-h">
+      <h2 class="label" id="details-h">04 · built for the show</h2>
+      <ul class="rows">
+        <li class="reveal"><h3>works offline</h3><p>no accounts, no cloud, no internet needed at the venue.</p></li>
+        <li class="reveal"><h3>qr code to join</h3><p>scan it and the phone opens livecontrol. nothing to install.</p></li>
+        <li class="reveal"><h3>foh is safe</h3><p>only <code>+RETURN</code> sends move, and writes are checked.</p></li>
+        <li class="reveal"><h3>cue while stopped</h3><p>pick a song while live is stopped and play starts exactly there.</p></li>
+        <li class="reveal"><h3>guide tracks</h3><p><code>+GUIDE</code>, <code>+LOOPGUIDE</code> and <code>+JUMPGUIDE</code> play when they should.</p></li>
+        <li class="reveal"><h3>menu-bar app</h3><p>a mac app with its own window and a qr popover. the server runs anywhere node does.</p></li>
+        <li class="reveal"><h3>live 12 &amp; 13</h3><p>the same app for both, through an open-source remote script.</p></li>
+        <li class="reveal"><h3>five themes</h3><p>stage, midnight, crimson, tape and mono.</p></li>
+      </ul>
+    </section>
+
+    <!-- ── get it ───────────────────────────────────────────────────── -->
+    <section class="get" id="get" aria-labelledby="get-h">
+      <h2 class="label" id="get-h">05 · get it</h2>
+      <p class="statement reveal">build it, run it, play the show.</p>
+      <div class="two">
+        <div>
+          <p class="reveal">livecontrol is free and the code is on github. you need node.js 20 or later on the computer that plays your set, and for the mac app, xcode's command line tools.</p>
+          <ol class="install">
+            <li class="reveal"><span>get the code</span><pre><code>git clone https://github.com/35socks/LiveControl
+cd LiveControl &amp;&amp; npm install</code></pre><button class="copy" type="button" data-copy>copy</button></li>
+            <li class="reveal"><span>add the remote script to live</span><pre><code>cp -r node_modules/ableton-js/midi-script \
+  ~/Music/Ableton/User\ Library/Remote\ Scripts/AbletonJS</code></pre><button class="copy" type="button" data-copy>copy</button>
+              <small>then pick <b>AbletonJS</b> as a control surface in live's settings → link, tempo &amp; midi.</small></li>
+            <li class="reveal"><span>run it, or build the mac app</span><pre><code>npm start          # any platform, http://localhost:3000
+npm run build:app  # macOS menu-bar app</code></pre><button class="copy" type="button" data-copy>copy</button>
+              <small>scan the qr code it shows to open livecontrol on a phone.</small></li>
+          </ol>
+          <p class="links reveal">
+            <a class="textlink" href="https://github.com/35socks/LiveControl">view on github <span aria-hidden="true">↗</span></a>
+            <a class="textlink" href="https://github.com/35socks/LiveControl#setup">full setup guide <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+        <div class="faq reveal">
+          <h3 class="faq__title">questions</h3>
+          <details><summary>does it need the internet?</summary><p>no. everything runs on your own computer and local network, so it works in venues with no signal.</p></details>
+          <details><summary>which live versions?</summary><p>ableton live 12 and live 13. it's the same app for both.</p></details>
+          <details><summary>mac only?</summary><p>the server runs anywhere node.js 20+ does, including windows. the menu-bar app is macos only.</p></details>
+          <details><summary>is there a download?</summary><p>you build it from the source on github: one command for the server, one more for the mac app.</p></details>
+          <details><summary>will it touch my front-of-house mix?</summary><p>no. the mixer only moves sends into return tracks named <code>+RETURN</code>, and the server refuses everything else.</p></details>
+          <details><summary>what does it cost?</summary><p>nothing. it's free and open source under the mit licence.</p></details>
+          <details><summary>can i work on it with ai coding agents?</summary><p>yes. the repository has an <code>AGENTS.md</code> that explains the code and its safety rules.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="contact" aria-labelledby="contact-h">
+    <h2 class="ask" id="contact-h" data-split>ready for the show?</h2>
+    <a class="email reveal" href="https://github.com/35socks/LiveControl">github.com/35socks/livecontrol</a>
+    <div class="base">
+      <span>© <span class="year">2026</span> <a href="../">35socks</a></span>
+      <span class="base__links">
+        <a href="https://github.com/35socks/LiveControl/blob/main/CHANGELOG.md">changelog</a>
+        <a href="https://github.com/35socks/LiveControl/blob/main/LICENSE">mit licence</a>
+        <a href="../privacy.html">privacy</a>
+        <button type="button" class="cookie-prefs" data-cookie-prefs hidden>cookies</button>
+        <a href="#top">top ↑</a>
+      </span>
+      <span class="tm">ableton and live are trademarks of ableton ag. livecontrol is not affiliated with ableton.</span>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>
